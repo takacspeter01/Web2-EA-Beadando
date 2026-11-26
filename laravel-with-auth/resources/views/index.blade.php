@@ -4,9 +4,9 @@
 	html5up.net | @ajlkn
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 -->
-<html>
+<html lang="hu">
 	<head>
-		<title>Dimension by HTML5 UP</title>
+		<title>Notebook adatbázis</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="dimensions/assets/css/main.css" />
@@ -20,34 +20,17 @@
 				<!-- Header -->
 					<header id="header">
 						<div class="logo">
-							<span class="icon fa-gem"></span>
+							<span class="icon solid fa-laptop"></span>
 						</div>
 						<div class="content">
 							<div class="inner">
-								<h1>Dimension</h1>
-								<p>A fully responsive site template designed by <a href="https://html5up.net">HTML5 UP</a> and released<br />
-								for free under the <a href="https://html5up.net/license">Creative Commons</a> license.</p>
+								<h1>Notebook adatbázis</h1>
+								<p>Fedezze fel a notebookok világát!<br />
+                                Tekintse meg a különböző gyártók laptopjait,
+                                műszaki adatait, processzorait, operációs rendszereit és árait.</p>
 							</div>
 						</div>
-						<nav>
-							<ul>
-                                @if (Auth::check())
-                                    <li><a href="/user">User</a></li>
-                                @if (Auth::user()->role == 1)
-                                    <li><a href="/admin">Admin</a></li>
-                                @endif
-                                    <li>
-                                        <form method="POST" action="/logout" style="margin: 0;">
-                                        @csrf
-                                            <button type="submit">Logout</button>
-                                        </form>
-                                    </li>
-                                @else
-                                    <li><a href="/login">Login</a></li>
-                                    <li><a href="/register">Register</a></li>
-                                @endif
-							</ul>
-						</nav>
+                        @include('header')
 					</header>
 
 				<!-- Main -->
@@ -353,7 +336,7 @@ print 'It took ' + i + ' iterations to sort the deck.';</code></pre>
 
 				<!-- Footer -->
 					<footer id="footer">
-						<p class="copyright">IVHVX8>HTML5 UP</a>.</p>
+						<p class="copyright">Csizik Dávid – IVHVX8, Takács Péter – OE09T3</a></p>
 					</footer>
 
 			</div>

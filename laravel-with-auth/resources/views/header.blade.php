@@ -1,22 +1,26 @@
+<nav>
+    <ul>
+        <li><a href="/">Főoldal</a></li>
+        <li><a href="/adatbazis">Adatbázis</a></li>
+        <li><a href="/kapcsolat">Kapcsolat</a></li>
+        <li><a href="/diagram">Diagram</a></li>
 
-<div>
-  @if (Auth::check())
-    <a href="/dashboard">Dashboard</a>
-  @endif
-  <a href="/introduction">Introduction</a>
-  @if (Auth::check())
-    <a href="/user">User</a>
-    @if (Auth::User()->role==1)
-      <a href='/admin'>Admin</a>
-    @endif
-    <form method="post" action="/logout" style="display:inline;">
-      @csrf                
-      <input type="submit" value="Logout">
-    </form>    
-  @endif
+        @if (Auth::check())
+            <li><a href="/uzenetek">Üzenetek</a></li>
 
+            @if (Auth::user()->role == 1)
+                <li><a href="/admin">CRUD</a></li>
+            @endif
 
-
-
-
-</div>
+            <li>
+                <form method="POST" action="/logout" style="margin: 0;">
+                    @csrf
+                    <button type="submit">Kijelentkezés</button>
+                </form>
+            </li>
+        @else
+            <li><a href="/login">Bejelentkezés</a></li>
+            <li><a href="/register">Regisztráció</a></li>
+        @endif
+    </ul>
+</nav>
