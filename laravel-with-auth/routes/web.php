@@ -5,13 +5,17 @@ use Illuminate\Support\Facades\File;
 use Inertia\Inertia;
 
 Route::get('/', function () {
-    // Beolvassa a public/dimension/index.html tartalmát és visszaadja
-    $path = public_path('dimensions/index.html');
-    if (File::exists($path)) {
-        return File::get($path);
-    }
-    abort(404);
+return view('index');
+})->name('home');
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('dashboard', function () {return Inertia::render('dashboard');})->name('dashboard');
+    Route::get('user', function () { return view('user'); })->name("user");
+    Route::get('admin', 'App\Http\Controllers\AdminController@adminPage');
 });
 
 require __DIR__.'/settings.php';
 require __DIR__.'/auth.php';
+
+Route::get('exercise1', function () { return view('view1'); });
+Route::get('introduction', function () { return view('introduction'); });
