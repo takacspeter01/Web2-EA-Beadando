@@ -3,10 +3,12 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\File;
 use Inertia\Inertia;
+use App\Http\Controllers\AdatbazisController;
 
 Route::get('/', function () {
 return view('index');
 })->name('home');
+Route::get('/adatbazis', [AdatbazisController::class, 'index'])->name('adatbazis');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', function () {return Inertia::render('dashboard');})->name('dashboard');

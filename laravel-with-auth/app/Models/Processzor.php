@@ -6,5 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Processzor extends Model
 {
-    //
+    protected $table ='processzor';
+
+    protected $fillable = ['gyarto', 'tipus'];
 }

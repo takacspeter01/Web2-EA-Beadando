@@ -6,5 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Oprendszer extends Model
 {
-    //
+    protected $table ='oprendszer';
+
+    protected $fillable = ['nev'];
 }
