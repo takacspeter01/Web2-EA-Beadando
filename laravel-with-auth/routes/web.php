@@ -21,3 +21,12 @@ require __DIR__.'/auth.php';
 
 Route::get('exercise1', function () { return view('view1'); });
 Route::get('introduction', function () { return view('introduction'); });
+
+Route::get('/crud/admin', [AdatbazisController::class, 'admin'])->name('crud.admin');
+Route::get('/crud/create', [AdatbazisController::class, 'create'])->name('crud.create');
+Route::post('/crud', [AdatbazisController::class, 'store'])->name('crud.store');
+Route::get('/crud/{gep}/edit', [AdatbazisController::class, 'edit'])->name('crud.edit');
+Route::put('/crud/{gep}', [AdatbazisController::class, 'update'])->name('crud.update');
+Route::delete('/crud/{gep}', [AdatbazisController::class, 'destroy'])->name('crud.destroy');
+
+Route::get('/diagram', [AdatbazisController::class, 'diagram'])->name('diagram');
