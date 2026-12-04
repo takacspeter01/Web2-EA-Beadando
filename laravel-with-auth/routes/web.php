@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\File;
 use Inertia\Inertia;
 use App\Http\Controllers\AdatbazisController;
+use App\Http\Controllers\UzenetController;
 
 Route::get('/', function () {
 return view('index');
@@ -30,3 +31,10 @@ Route::put('/crud/{gep}', [AdatbazisController::class, 'update'])->name('crud.up
 Route::delete('/crud/{gep}', [AdatbazisController::class, 'destroy'])->name('crud.destroy');
 
 Route::get('/diagram', [AdatbazisController::class, 'diagram'])->name('diagram');
+
+Route::get('/kapcsolat', [UzenetController::class, 'create'])->name('kapcsolat.create');
+Route::post('/kapcsolat', [UzenetController::class, 'store'])->name('kapcsolat.store');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/uzenetek', [UzenetController::class, 'index'])->name('uzenetek.index');
+});
